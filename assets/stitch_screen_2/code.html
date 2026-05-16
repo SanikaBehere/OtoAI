@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>OtoScan AI - Clinical Diagnostic Suite</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@500&amp;family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-bright": "#f8f9ff",
+                        "surface-container-low": "#eff4ff",
+                        "on-secondary-fixed-variant": "#005049",
+                        "tertiary-container": "#ac6200",
+                        "surface-container-high": "#dce9ff",
+                        "on-secondary": "#ffffff",
+                        "on-tertiary-fixed": "#2d1600",
+                        "tertiary-fixed-dim": "#ffb875",
+                        "on-secondary-fixed": "#00201d",
+                        "outline": "#707881",
+                        "inverse-surface": "#213145",
+                        "on-primary-fixed": "#001d31",
+                        "error": "#ba1a1a",
+                        "on-primary-fixed-variant": "#004b73",
+                        "background": "#f8f9ff",
+                        "on-surface-variant": "#3f4850",
+                        "on-surface": "#0b1c30",
+                        "secondary-fixed-dim": "#6bd8cb",
+                        "inverse-primary": "#93ccff",
+                        "on-error": "#ffffff",
+                        "secondary": "#006a61",
+                        "tertiary-fixed": "#ffdcc0",
+                        "on-tertiary-container": "#fffbff",
+                        "surface-container-lowest": "#ffffff",
+                        "secondary-container": "#86f2e4",
+                        "on-tertiary-fixed-variant": "#6b3b00",
+                        "on-background": "#0b1c30",
+                        "surface-dim": "#cbdbf5",
+                        "on-error-container": "#93000a",
+                        "outline-variant": "#bfc7d2",
+                        "surface-tint": "#006398",
+                        "primary-fixed": "#cce5ff",
+                        "surface-container-highest": "#d3e4fe",
+                        "secondary-fixed": "#89f5e7",
+                        "on-primary-container": "#fdfcff",
+                        "primary": "#006194",
+                        "surface": "#f8f9ff",
+                        "on-tertiary": "#ffffff",
+                        "inverse-on-surface": "#eaf1ff",
+                        "primary-container": "#007bb9",
+                        "on-primary": "#ffffff",
+                        "primary-fixed-dim": "#93ccff",
+                        "error-container": "#ffdad6",
+                        "surface-container": "#e5eeff",
+                        "tertiary": "#894d00",
+                        "surface-variant": "#d3e4fe",
+                        "on-secondary-container": "#006f66"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "unit": "4px",
+                        "section-margin": "32px",
+                        "card-gap": "12px",
+                        "container-padding": "24px",
+                        "gutter": "16px"
+                    },
+                    "fontFamily": {
+                        "body-md": ["Inter"],
+                        "body-lg": ["Inter"],
+                        "mono-data": ["JetBrains Mono"],
+                        "label-bold": ["Inter"],
+                        "headline-md": ["Inter"],
+                        "body-sm": ["Inter"],
+                        "display-lg": ["Inter"],
+                        "label-md": ["Inter"],
+                        "headline-sm": ["Inter"]
+                    },
+                    "fontSize": {
+                        "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                        "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                        "mono-data": ["13px", {"lineHeight": "18px", "fontWeight": "500"}],
+                        "label-bold": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                        "headline-md": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                        "body-sm": ["13px", {"lineHeight": "18px", "fontWeight": "400"}],
+                        "display-lg": ["36px", {"lineHeight": "44px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "label-md": ["12px", {"lineHeight": "16px", "fontWeight": "500"}],
+                        "headline-sm": ["20px", {"lineHeight": "28px", "fontWeight": "600"}]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            display: inline-block;
+            vertical-align: middle;
+        }
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 4px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #bfc7d2;
+            border-radius: 10px;
+        }
+    </style>
+</head>
+<body class="bg-background text-on-surface font-body-md overflow-hidden">
+<!-- Sidebar Shell -->
+<aside class="fixed left-0 top-0 h-screen flex flex-col p-4 z-40 bg-surface-container-lowest border-r border-outline-variant w-64">
+<div class="mb-8">
+<h1 class="font-headline-md text-headline-md font-bold text-on-surface">OtoScan AI</h1>
+<p class="font-label-md text-label-md text-on-surface-variant">Clinical Diagnostic Suite</p>
+<div class="mt-4 flex items-center gap-2 px-3 py-1.5 bg-secondary-container text-on-secondary-container rounded-full w-fit">
+<span class="w-2 h-2 rounded-full bg-secondary animate-pulse"></span>
+<span class="font-label-bold text-label-bold uppercase tracking-wider">Model: Active</span>
+</div>
+</div>
+<nav class="flex-1 space-y-1">
+<a class="flex items-center gap-unit bg-primary-container text-on-primary-container rounded-lg px-3 py-2 font-bold scale-[0.98] transition-transform duration-150" href="#">
+<span class="material-symbols-outlined" data-icon="biotech">biotech</span>
+<span class="font-label-md text-label-md">Image Analysis</span>
+</a>
+<a class="flex items-center gap-unit text-on-surface-variant hover:bg-surface-container-high rounded-lg px-3 py-2 transition-colors" href="#">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+<span class="font-label-md text-label-md">Dashboard</span>
+</a>
+<a class="flex items-center gap-unit text-on-surface-variant hover:bg-surface-container-high rounded-lg px-3 py-2 transition-colors" href="#">
+<span class="material-symbols-outlined" data-icon="description">description</span>
+<span class="font-label-md text-label-md">Clinical Reports</span>
+</a>
+<a class="flex items-center gap-unit text-on-surface-variant hover:bg-surface-container-high rounded-lg px-3 py-2 transition-colors" href="#">
+<span class="material-symbols-outlined" data-icon="history">history</span>
+<span class="font-label-md text-label-md">Patient History</span>
+</a>
+<a class="flex items-center gap-unit text-on-surface-variant hover:bg-surface-container-high rounded-lg px-3 py-2 transition-colors" href="#">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+<span class="font-label-md text-label-md">Settings</span>
+</a>
+<div class="pt-6 pb-2">
+<span class="px-3 font-label-bold text-label-bold text-outline uppercase">Recent Reports</span>
+</div>
+<div class="space-y-1 overflow-y-auto max-h-48 custom-scrollbar">
+<div class="px-3 py-2 hover:bg-surface-container-high rounded-lg cursor-pointer">
+<p class="text-body-sm font-medium">PAT-8829-AOM</p>
+<p class="text-xs text-on-surface-variant">2 mins ago</p>
+</div>
+<div class="px-3 py-2 hover:bg-surface-container-high rounded-lg cursor-pointer">
+<p class="text-body-sm font-medium">PAT-4412-NOR</p>
+<p class="text-xs text-on-surface-variant">1 hour ago</p>
+</div>
+</div>
+</nav>
+<div class="mt-auto pt-4 border-t border-outline-variant">
+<button class="w-full flex items-center gap-unit text-on-surface-variant hover:bg-surface-container-high rounded-lg px-3 py-2 transition-colors">
+<span class="material-symbols-outlined" data-icon="help">help</span>
+<span class="font-label-md text-label-md">Support</span>
+</button>
+<button class="w-full flex items-center gap-unit text-on-surface-variant hover:bg-surface-container-high rounded-lg px-3 py-2 transition-colors">
+<span class="material-symbols-outlined" data-icon="logout">logout</span>
+<span class="font-label-md text-label-md">Sign Out</span>
+</button>
+</div>
+</aside>
+<!-- Header Shell -->
+<header class="flex justify-between items-center h-16 w-full pl-72 pr-6 z-30 fixed top-0 bg-surface-bright border-b border-outline-variant">
+<div class="flex items-center gap-4 flex-1">
+<div class="relative w-full max-w-md">
+<span class="absolute left-3 top-1/2 -translate-y-1/2 material-symbols-outlined text-outline" data-icon="search">search</span>
+<input class="w-full pl-10 pr-4 py-2 bg-surface-container-low border-none rounded-full focus:ring-2 focus:ring-primary text-body-md" placeholder="Search patient ID or clinical findings..." type="text"/>
+</div>
+</div>
+<div class="flex items-center gap-6">
+<div class="flex items-center gap-4">
+<button class="material-symbols-outlined text-on-surface-variant hover:text-primary transition-colors" data-icon="notifications">notifications</button>
+<button class="material-symbols-outlined text-on-surface-variant hover:text-primary transition-colors" data-icon="help_outline">help_outline</button>
+</div>
+<div class="h-8 w-[1px] bg-outline-variant"></div>
+<div class="flex items-center gap-3">
+<div class="text-right">
+<p class="font-label-bold text-label-bold text-on-surface">Dr. Sarah Chen</p>
+<p class="text-[10px] text-on-surface-variant uppercase tracking-tighter">Otolaryngologist</p>
+</div>
+<div class="w-10 h-10 rounded-full bg-primary-fixed overflow-hidden border border-outline-variant">
+<img alt="User profile" class="w-full h-full object-cover" data-alt="A professional close-up portrait of a female doctor in a clinical setting, wearing a white coat and a stethoscope. The background is a blurred high-end medical office with soft blue and white tones. The lighting is crisp and professional, conveying authority and diagnostic precision within a modern healthcare ecosystem." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCKDVEd3z3GqXoaFP8HRSH3d_LhMwqnVXSL-dzzJ9natRCu0LPgyPLhDaBHUJf-DlIG7V41z-FgaUPwK5itfnV7OIrWHOVvFayOiN0WhMbMChuociC4-Pt_bzxhVn5AcycdMJYj5ApzFs90CeOhSSbRQWcA4P9MaNwdgUfrDpzPUkovwWxgGu6yLfdH5Jz-ZP4OZQVr6OFi4uNFhOGvFKXdz5dT1VkFaB_J-CSNxkY6nXbIzgYW8uPppogjtQqrmCmjVeU_AQmy-pV8"/>
+</div>
+</div>
+</div>
+</header>
+<!-- Main Workspace -->
+<main class="pl-64 pt-16 h-screen overflow-y-auto bg-background">
+<div class="p-container-padding grid grid-cols-12 gap-gutter max-w-[1600px] mx-auto">
+<!-- Upload Panel (Bento 4 cols) -->
+<section class="col-span-12 lg:col-span-4 bg-surface-container-lowest border border-outline-variant rounded-xl p-6 flex flex-col justify-center items-center text-center transition-all hover:border-primary group">
+<div class="w-16 h-16 rounded-full bg-surface-container-high flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined text-primary text-3xl" data-icon="upload_file">upload_file</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm mb-2">Upload Otoscopic Imagery</h3>
+<p class="text-body-md text-on-surface-variant mb-6">Drag and drop DICOM or JPEG files. AI processing starts automatically.</p>
+<button class="bg-primary text-on-primary px-6 py-2.5 rounded-lg font-label-bold text-label-bold flex items-center gap-2 hover:opacity-90 transition-opacity">
+<span class="material-symbols-outlined" data-icon="add_photo_alternate">add_photo_alternate</span>
+                    Select Files
+                </button>
+<div class="mt-4 flex gap-2">
+<span class="text-[10px] text-outline px-2 py-0.5 border border-outline-variant rounded">DICOM</span>
+<span class="text-[10px] text-outline px-2 py-0.5 border border-outline-variant rounded">HEIC</span>
+<span class="text-[10px] text-outline px-2 py-0.5 border border-outline-variant rounded">JPEG</span>
+</div>
+</section>
+<!-- Analysis Results (Bento 8 cols) -->
+<section class="col-span-12 lg:col-span-8 bg-surface-container-lowest border border-outline-variant rounded-xl p-6 grid grid-cols-1 md:grid-cols-2 gap-8">
+<div>
+<div class="flex justify-between items-start mb-4">
+<div>
+<p class="font-label-bold text-label-bold text-outline uppercase">Primary Classification</p>
+<h2 class="text-display-lg font-display-lg text-on-surface mt-1">Acute Otitis Media</h2>
+</div>
+<div class="bg-primary-container text-on-primary-container px-4 py-2 rounded-xl text-center">
+<p class="text-2xl font-bold">98%</p>
+<p class="text-[10px] font-label-bold uppercase">Confidence</p>
+</div>
+</div>
+<div class="space-y-4">
+<p class="font-label-bold text-label-bold text-outline uppercase">Classification Distribution</p>
+<!-- Probabilities Chart -->
+<div class="space-y-3">
+<div class="space-y-1">
+<div class="flex justify-between text-body-sm"><span>AOM</span><span class="font-mono-data text-mono-data">98.2%</span></div>
+<div class="h-2 w-full bg-surface-container-high rounded-full overflow-hidden">
+<div class="h-full bg-primary rounded-full" style="width: 98.2%"></div>
+</div>
+</div>
+<div class="space-y-1">
+<div class="flex justify-between text-body-sm"><span>Normal</span><span class="font-mono-data text-mono-data">1.1%</span></div>
+<div class="h-2 w-full bg-surface-container-high rounded-full overflow-hidden">
+<div class="h-full bg-outline rounded-full" style="width: 1.1%"></div>
+</div>
+</div>
+<div class="space-y-1">
+<div class="flex justify-between text-body-sm"><span>COM</span><span class="font-mono-data text-mono-data">0.4%</span></div>
+<div class="h-2 w-full bg-surface-container-high rounded-full overflow-hidden">
+<div class="h-full bg-outline rounded-full" style="width: 0.4%"></div>
+</div>
+</div>
+<div class="space-y-1">
+<div class="flex justify-between text-body-sm"><span>Cerumen Impaction</span><span class="font-mono-data text-mono-data">0.2%</span></div>
+<div class="h-2 w-full bg-surface-container-high rounded-full overflow-hidden">
+<div class="h-full bg-outline rounded-full" style="width: 0.2%"></div>
+</div>
+</div>
+<div class="space-y-1">
+<div class="flex justify-between text-body-sm"><span>Myringosclerosis</span><span class="font-mono-data text-mono-data">0.1%</span></div>
+<div class="h-2 w-full bg-surface-container-high rounded-full overflow-hidden">
+<div class="h-full bg-outline rounded-full" style="width: 0.1%"></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="flex flex-col gap-4">
+<p class="font-label-bold text-label-bold text-outline uppercase">Quality Checks</p>
+<div class="grid grid-cols-2 gap-3">
+<div class="p-3 bg-surface-bright border border-outline-variant rounded-lg flex items-center justify-between">
+<span class="text-body-sm">Brightness</span>
+<span class="material-symbols-outlined text-secondary text-lg" data-icon="check_circle">check_circle</span>
+</div>
+<div class="p-3 bg-surface-bright border border-outline-variant rounded-lg flex items-center justify-between">
+<span class="text-body-sm">Sharpness</span>
+<span class="material-symbols-outlined text-secondary text-lg" data-icon="check_circle">check_circle</span>
+</div>
+<div class="p-3 bg-surface-bright border border-outline-variant rounded-lg flex items-center justify-between">
+<span class="text-body-sm">FOV Alignment</span>
+<span class="material-symbols-outlined text-secondary text-lg" data-icon="check_circle">check_circle</span>
+</div>
+<div class="p-3 bg-surface-bright border border-outline-variant rounded-lg flex items-center justify-between">
+<span class="text-body-sm">Exposure</span>
+<span class="material-symbols-outlined text-secondary text-lg" data-icon="check_circle">check_circle</span>
+</div>
+</div>
+<div class="mt-auto p-4 bg-tertiary-fixed rounded-lg border border-tertiary">
+<div class="flex gap-2 items-start">
+<span class="material-symbols-outlined text-tertiary" data-icon="info">info</span>
+<div>
+<p class="text-body-sm font-bold text-tertiary">Diagnostic Note</p>
+<p class="text-[11px] text-on-tertiary-fixed-variant leading-tight">Hyperemic tympanic membrane observed with bulging. Typical presentation for acute infectious process.</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Preview Area (Side-by-side) -->
+<section class="col-span-12 lg:col-span-8 bg-surface-container-lowest border border-outline-variant rounded-xl p-6">
+<div class="flex items-center justify-between mb-6">
+<h3 class="font-headline-sm text-headline-sm">Visual Verification</h3>
+<div class="flex gap-2">
+<button class="px-3 py-1.5 rounded bg-surface-container-high text-body-sm font-medium hover:bg-surface-container-highest transition-colors">Toggle Heatmap</button>
+<button class="px-3 py-1.5 rounded bg-surface-container-high text-body-sm font-medium hover:bg-surface-container-highest transition-colors">Comparison Mode</button>
+</div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-gutter">
+<div class="relative group">
+<p class="absolute top-3 left-3 bg-black/50 text-white px-2 py-1 text-[10px] rounded backdrop-blur-sm z-10">RAW OTOSCOPIC VIEW</p>
+<div class="aspect-square bg-on-surface rounded-lg overflow-hidden border-2 border-transparent group-hover:border-primary transition-colors">
+<img alt="Medical visualization" class="w-full h-full object-cover" data-alt="A detailed clinical medical photograph showing a tympanic membrane as seen through an otoscope. The image captures the textures of the ear canal and the semi-transparent drum. The lighting is clinical and bright, focused directly on the eardrum to reveal medical details for classification. The aesthetic is clean and professional." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCUtxMG9dvyDWbhOUzJenzDTDoh2cd01yt8MH2i-lG5E06oOlUqOh5ggMjAO5BuplMNA7h_9UsSZqeJEoP6rKo8KvivwAspp9OVxW_LbVD4alpPs46fdV6ePU-S0K9FdNv_n1rX-iYKVBDCQZe8gAgEnCsjPdwEVkYy13zOysWmvU-gK70OfzAyCTcadFlNrYcS0uYEFRclT5P6uqs__pww15ArbTY7ffbPKtmG0jd7hKpDolgTmn5qXYNoKdQouBRfBf39G5VLeBDH"/>
+</div>
+</div>
+<div class="relative group">
+<p class="absolute top-3 left-3 bg-black/50 text-white px-2 py-1 text-[10px] rounded backdrop-blur-sm z-10">GRAD-CAM ATTENTION MAP</p>
+<div class="aspect-square bg-on-surface rounded-lg overflow-hidden relative border-2 border-transparent group-hover:border-primary transition-colors">
+<img alt="AI Heatmap" class="w-full h-full object-cover grayscale opacity-60" data-alt="A specialized medical AI visualization where an otoscopic image is overlaid with a Grad-CAM heatmap. The heatmap highlights critical diagnostic areas in vibrant shades of red and yellow, indicating where the model focused its attention to detect infection. The surrounding areas are tinted in cooler blues and greens to provide contrast. The style is technical and scientific." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAbwYmh8Q5j-p3uFiqPWsV4-vpnC9v2rwHCCy4cmqVRpNESEulz4P7iqFKnyjL1M60BX0tmgnsIpoYxE0gqLJI5Vpd1D6ukwq0iZGFWxfkLPEf8TiFqNXUystnHuBwoab_bdhqWWJvI9vJO6elvct36s8l0KtuFQC0dZklibtzuRDkGed43LyiqOdegYoErYkxIijhz_noaoeduLix6X0PQfH8f7VEnMjyK65ROh12x_eBiU-8LpyhPIwoYYcZ-Ll3Mkxq3-sE4ny2k"/>
+<div class="absolute inset-0 bg-gradient-to-tr from-primary/40 via-error/60 to-tertiary/20 mix-blend-overlay"></div>
+</div>
+</div>
+</div>
+</section>
+<!-- Clinical Report (Bento 4 cols) -->
+<section class="col-span-12 lg:col-span-4 bg-surface-container-lowest border border-outline-variant rounded-xl p-6 flex flex-col">
+<div class="flex items-center gap-3 mb-6">
+<span class="material-symbols-outlined text-primary" data-icon="summarize">summarize</span>
+<h3 class="font-headline-sm text-headline-sm">Clinical Summary</h3>
+</div>
+<div class="space-y-4 flex-1">
+<div class="grid grid-cols-2 gap-4">
+<div>
+<p class="text-[10px] text-outline font-label-bold uppercase">Patient ID</p>
+<p class="text-body-md font-bold">PT-90021-X</p>
+</div>
+<div>
+<p class="text-[10px] text-outline font-label-bold uppercase">Timestamp</p>
+<p class="text-body-md">2023-11-24 14:22</p>
+</div>
+</div>
+<div class="h-[1px] bg-outline-variant"></div>
+<div>
+<p class="text-[10px] text-outline font-label-bold uppercase mb-1">Key Findings</p>
+<ul class="text-body-sm space-y-2 list-disc pl-4 text-on-surface-variant">
+<li>Significant erythema of pars tensa</li>
+<li>Diminished light reflex</li>
+<li>Visible fluid level in middle ear cavity</li>
+<li>Confirmed 98% probability of AOM</li>
+</ul>
+</div>
+<div class="p-4 bg-surface-bright border border-outline-variant rounded-lg">
+<p class="text-[10px] text-outline font-label-bold uppercase mb-1 flex items-center gap-1">
+<span class="material-symbols-outlined text-[12px]" data-icon="gavel">gavel</span>
+                            Decision Support Disclaimer
+                        </p>
+<p class="text-[10px] leading-relaxed text-on-surface-variant italic">This AI analysis is intended for medical decision support only. It is not a substitute for professional medical judgment. Final diagnosis must be confirmed by a qualified clinician.</p>
+</div>
+</div>
+<div class="mt-6 flex gap-2">
+<button class="flex-1 bg-primary text-on-primary py-2.5 rounded-lg font-label-bold text-label-bold flex items-center justify-center gap-2 hover:opacity-90">
+<span class="material-symbols-outlined" data-icon="download">download</span>
+                        Download PDF
+                    </button>
+<button class="px-3 border border-outline-variant rounded-lg hover:bg-surface-container-high transition-colors">
+<span class="material-symbols-outlined" data-icon="share">share</span>
+</button>
+</div>
+</section>
+<!-- History Table -->
+<section class="col-span-12 bg-surface-container-lowest border border-outline-variant rounded-xl overflow-hidden mb-section-margin">
+<div class="p-6 border-b border-outline-variant flex justify-between items-center">
+<h3 class="font-headline-sm text-headline-sm">Recent Analysis Logs</h3>
+<div class="flex items-center gap-2">
+<button class="p-1.5 rounded-md border border-outline-variant hover:bg-surface-container-high material-symbols-outlined" data-icon="filter_list">filter_list</button>
+<button class="p-1.5 rounded-md border border-outline-variant hover:bg-surface-container-high material-symbols-outlined" data-icon="more_vert">more_vert</button>
+</div>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left">
+<thead>
+<tr class="bg-surface-bright border-b border-outline-variant">
+<th class="px-6 py-4 font-label-bold text-label-bold text-outline uppercase tracking-wider">Analysis ID</th>
+<th class="px-6 py-4 font-label-bold text-label-bold text-outline uppercase tracking-wider">Patient ID</th>
+<th class="px-6 py-4 font-label-bold text-label-bold text-outline uppercase tracking-wider">Classification</th>
+<th class="px-6 py-4 font-label-bold text-label-bold text-outline uppercase tracking-wider">Confidence</th>
+<th class="px-6 py-4 font-label-bold text-label-bold text-outline uppercase tracking-wider">Status</th>
+<th class="px-6 py-4 font-label-bold text-label-bold text-outline uppercase tracking-wider text-right">Actions</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-outline-variant">
+<tr class="hover:bg-surface-container-low transition-colors">
+<td class="px-6 py-4 font-mono-data text-mono-data">AN-22910</td>
+<td class="px-6 py-4 text-body-md font-medium">PT-8829</td>
+<td class="px-6 py-4 text-body-md">Acute Otitis Media</td>
+<td class="px-6 py-4 text-body-md">98.2%</td>
+<td class="px-6 py-4">
+<span class="px-2 py-1 rounded-full bg-secondary-container text-on-secondary-container text-[10px] font-bold uppercase">Reviewed</span>
+</td>
+<td class="px-6 py-4 text-right">
+<button class="text-primary hover:underline font-label-bold text-label-bold">View Report</button>
+</td>
+</tr>
+<tr class="hover:bg-surface-container-low transition-colors">
+<td class="px-6 py-4 font-mono-data text-mono-data">AN-22909</td>
+<td class="px-6 py-4 text-body-md font-medium">PT-4412</td>
+<td class="px-6 py-4 text-body-md">Normal</td>
+<td class="px-6 py-4 text-body-md">99.5%</td>
+<td class="px-6 py-4">
+<span class="px-2 py-1 rounded-full bg-surface-container-highest text-on-surface-variant text-[10px] font-bold uppercase">Pending</span>
+</td>
+<td class="px-6 py-4 text-right">
+<button class="text-primary hover:underline font-label-bold text-label-bold">View Report</button>
+</td>
+</tr>
+<tr class="hover:bg-surface-container-low transition-colors">
+<td class="px-6 py-4 font-mono-data text-mono-data">AN-22908</td>
+<td class="px-6 py-4 text-body-md font-medium">PT-1102</td>
+<td class="px-6 py-4 text-body-md">Cerumen Impaction</td>
+<td class="px-6 py-4 text-body-md">94.1%</td>
+<td class="px-6 py-4">
+<span class="px-2 py-1 rounded-full bg-secondary-container text-on-secondary-container text-[10px] font-bold uppercase">Reviewed</span>
+</td>
+<td class="px-6 py-4 text-right">
+<button class="text-primary hover:underline font-label-bold text-label-bold">View Report</button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+</div>
+</main>
+<script>
+        // Micro-interaction for sidebar hover states and active navigation logic
+        document.querySelectorAll('nav a').forEach(link => {
+            link.addEventListener('click', (e) => {
+                document.querySelectorAll('nav a').forEach(l => {
+                    l.classList.remove('bg-primary-container', 'text-on-primary-container', 'font-bold', 'scale-[0.98]');
+                    l.classList.add('text-on-surface-variant', 'hover:bg-surface-container-high');
+                });
+                link.classList.add('bg-primary-container', 'text-on-primary-container', 'font-bold', 'scale-[0.98]');
+                link.classList.remove('text-on-surface-variant', 'hover:bg-surface-container-high');
+            });
+        });
+
+        // Simple animation for the progress bars
+        window.addEventListener('load', () => {
+            const bars = document.querySelectorAll('.bg-primary, .bg-outline');
+            bars.forEach(bar => {
+                const width = bar.style.width;
+                bar.style.width = '0%';
+                setTimeout(() => {
+                    bar.style.transition = 'width 1s cubic-bezier(0.4, 0, 0.2, 1)';
+                    bar.style.width = width;
+                }, 100);
+            });
+        });
+    </script>
+</body></html>
