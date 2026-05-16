@@ -14,6 +14,8 @@ data/processed/*
 models/*
 reports/*
 assets/generated/*
+assets/*.zip
+assets/stitch_screen_*/
 
 # Keep folder structure
 !data/raw/.gitkeep
@@ -27,4 +29,3 @@ assets/generated/*
 Thumbs.db
 .vscode/
 .idea/
-
